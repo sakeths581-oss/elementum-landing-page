@@ -1,0 +1,82 @@
+/* =========================================
+   ELEMENTUM — Global Styles & Design Tokens
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Colors */
+  --color-bg:          #ffffff;
+  --color-text:        #111111;
+  --color-text-muted:  #666666;
+  --color-green:       #b5d5a8;
+  --color-green-light: #d6eecf;
+  --color-green-bg:    #eaf5e6;
+  --color-red:         #e8453c;
+  --color-pink:        #f9b8b5;
+  --color-purple:      #7c5cbf;
+  --color-purple-light:#c5b3e8;
+  --color-border:      #e8e8e8;
+  --color-card-bg:     #f7f7f7;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* Spacing */
+  --section-px:   clamp(1.5rem, 5vw, 6rem);
+  --section-py:   clamp(3rem, 8vw, 7rem);
+
+  /* Radius */
+  --radius-sm:   8px;
+  --radius-md:   16px;
+  --radius-lg:   24px;
+  --radius-full: 9999px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.app {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Shared utility */
+.section-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--section-px);
+}

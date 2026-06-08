@@ -1,0 +1,253 @@
+/* =============================================
+   HERO  —  Two-column layout (text | avatars)
+   Avatars live entirely in the right column,
+   so they can NEVER collide with the headline.
+   ============================================= */
+
+.hero {
+  position: relative;
+  background: var(--color-bg);
+  padding: var(--section-py) 0;
+  overflow: hidden;
+}
+
+/* ── Two-column grid ── */
+.hero__layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  min-height: 76vh;
+}
+
+/* ── LEFT: text column ── */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  /* Generous right padding keeps text away from avatar column edge */
+  padding-right: clamp(1rem, 3vw, 2.5rem);
+}
+
+.hero__eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 1.1rem;
+}
+
+.hero__headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.8vw, 4rem);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  margin-bottom: 1.4rem;
+}
+
+.hero__highlight {
+  display: inline;
+  padding: 2px 8px 3px;
+  border-radius: 6px;
+}
+.hero__highlight--green { background: var(--color-green); }
+.hero__highlight--pink  { background: var(--color-pink);  }
+
+.hero__sub {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  max-width: 480px;
+  margin-bottom: 2.4rem;
+}
+
+.hero__cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.82rem 2rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.25s;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn--dark    { background: var(--color-text); color: #fff; }
+.btn--dark:hover  { background: #333; transform: translateY(-2px); }
+.btn--outline { background: transparent; color: var(--color-text); border: 2px solid var(--color-text); }
+.btn--outline:hover { background: var(--color-text); color: #fff; transform: translateY(-2px); }
+
+
+/* ── RIGHT: avatar column ── */
+.hero__avatars {
+  position: relative;
+  /* Fixed height so the column is a stable canvas for absolute children */
+  height: 520px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* Decorative background blobs — confined to avatar column */
+.hero__blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero__blob--purple {
+  width: 340px;
+  height: 340px;
+  background: var(--color-purple-light);
+  opacity: 0.3;
+  top: -40px;
+  right: -60px;
+}
+.hero__blob--green {
+  width: 180px;
+  height: 180px;
+  background: var(--color-green);
+  opacity: 0.25;
+  bottom: 30px;
+  left: 30px;
+}
+
+/* Dashed red curve */
+.hero__curve {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  width: 200px;
+  pointer-events: none;
+  opacity: 0.65;
+  z-index: 1;
+}
+
+/* ── Avatar circles ── */
+.hero__avatar {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #fff;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.14);
+  z-index: 2;
+  animation: floatBob 6s ease-in-out infinite;
+}
+.hero__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  display: block;
+}
+
+/*
+  Five positions spread across the avatar column canvas.
+  All use percentage-based coords so they scale with the column.
+  None are near top:0 / left:0 — safe from the text column.
+*/
+.hero__avatar--1 {
+  width: 110px; height: 110px;
+  top: 6%;  left: 50%;
+  animation-delay: 0s;
+}
+.hero__avatar--2 {
+  width: 80px;  height: 80px;
+  top: 38%; right: 6%;
+  animation-delay: 1.3s;
+}
+.hero__avatar--3 {
+  width: 92px;  height: 92px;
+  bottom: 14%; left: 44%;
+  animation-delay: 0.7s;
+}
+.hero__avatar--4 {
+  width: 70px;  height: 70px;
+  top: 22%; left: 8%;
+  animation-delay: 2.1s;
+}
+.hero__avatar--5 {
+  width: 84px;  height: 84px;
+  bottom: 28%; right: 4%;
+  animation-delay: 1.7s;
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px);   }
+  50%       { transform: translateY(-12px); }
+}
+
+
+/* ── Responsive ── */
+
+/* Tablet: shrink avatar column, hide smaller avatars */
+@media (max-width: 960px) {
+  .hero__layout {
+    grid-template-columns: 1fr 320px;
+    gap: 2rem;
+  }
+  .hero__avatars { height: 420px; }
+  .hero__avatar--4,
+  .hero__avatar--5 { display: none; }
+}
+
+/* Mobile: single column, avatar column moves below text as a row of circles */
+@media (max-width: 700px) {
+  .hero__layout {
+    grid-template-columns: 1fr;
+    min-height: unset;
+    gap: 2.5rem;
+  }
+
+  .hero__content {
+    padding-right: 0;
+    text-align: center;
+  }
+
+  .hero__cta {
+    justify-content: center;
+  }
+
+  .hero__sub {
+    max-width: 100%;
+  }
+
+  /*
+    On mobile the avatar column becomes a flex row of equally-spaced
+    circles — no absolute positioning so nothing can overlap the text.
+  */
+  .hero__avatars {
+    height: auto;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1rem 0 0.5rem;
+  }
+
+  .hero__blob,
+  .hero__curve { display: none; }
+
+  /* Reset absolute positioning for all avatars on mobile */
+  .hero__avatar {
+    position: static !important;
+    animation: none;
+    flex-shrink: 0;
+  }
+  .hero__avatar--1 { width: 72px; height: 72px; display: flex; }
+  .hero__avatar--2 { width: 72px; height: 72px; display: flex; }
+  .hero__avatar--3 { width: 72px; height: 72px; display: flex; }
+  .hero__avatar--4 { width: 60px; height: 60px; display: flex; }
+  .hero__avatar--5 { width: 60px; height: 60px; display: flex; }
+}
